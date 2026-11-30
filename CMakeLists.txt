@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 4.4)
-project(Pierdolniecie_z_3_funtowej_armaty)
+cmake_minimum_required(VERSION 4.3.1)
+project(Wystrzal_z_3_funtowej_armaty)
 
 set(CMAKE_CXX_STANDARD 23)
 
@@ -7,7 +7,7 @@ include_directories(physics)
 
 add_subdirectory(gui)
 
-add_executable(Pierdolniecie_z_3_funtowej_armaty
+add_executable(Wystrzal_z_3_funtowej_armaty
         physics/PhysicsCalculations.cpp
         physics/PhysicsCalculations.hpp
         physics/ProjectileState.hpp
@@ -21,4 +21,4 @@ add_executable(Pierdolniecie_z_3_funtowej_armaty
         physics/SaveResults.hpp
         physics/SaveResults.cpp)
 
-target_link_libraries(Pierdolniecie_z_3_funtowej_armaty PRIVATE gui)
+target_link_libraries(Wystrzal_z_3_funtowej_armaty PRIVATE gui)

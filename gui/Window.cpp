@@ -18,7 +18,9 @@ namespace
             0x0100, 0x017F, // Latin Extended-A (ą, ć, ę, ł, ń, ś, ź, ż)
             0,
         };
-        for (const char* path : {"C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf"})
+        for (const char* path : {"C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf",
+                         "/System/Library/Fonts/Supplemental/Arial.ttf", // macOS
+                         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"}) // Linux
         {
             if (std::filesystem::exists(path))
             {

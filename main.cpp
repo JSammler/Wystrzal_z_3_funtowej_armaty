@@ -14,7 +14,7 @@
 // Łączy logikę (physics) z interfejsem (gui)
 int main()
 {
-    Window window(1280, 720, "Pierdolniecie z 3 funtowej armaty");
+    Window window(1280, 720, "Wystrzal_z_3_funtowej_armaty");
     ControlPanel panel;
     TrajectoryView view;
 
