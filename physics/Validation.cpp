@@ -20,3 +20,12 @@ ValidationResult Validation_NextStep(ProjectileState& state, SimulationConfig& c
     if (state.position.y <= 0) { return {false, "Ball hit the ground"}; }
     return {};
 }
+
+ValidationResult Validation_Target(Target& target)
+{
+    auto dimensions = target.dimensions();
+    if (dimensions.start.x < 0 || dimensions.end.x < 0) return {false, "Target must be on the graph"};
+    if (dimensions.start.y < 0 || dimensions.end.y < 0) return {false, "Target must be above the ground"};
+    if (dimensions.start.x == dimensions.end.x || dimensions.start.y == dimensions.end.y) return {false, "Target's start and end cannot be the same"};
+    return {};
+}

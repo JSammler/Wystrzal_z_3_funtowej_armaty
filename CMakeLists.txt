@@ -19,6 +19,8 @@ add_executable(Wystrzal_z_3_funtowej_armaty
         physics/Vec2.hpp
         main.cpp
         physics/SaveResults.hpp
-        physics/SaveResults.cpp)
+        physics/SaveResults.cpp
+        physics/Target.hpp
+        physics/Target.cpp)
 
 target_link_libraries(Wystrzal_z_3_funtowej_armaty PRIVATE gui)

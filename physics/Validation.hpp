@@ -3,6 +3,7 @@
 
 #include "SimulationConfig.hpp"
 #include "ProjectileState.hpp"
+#include "Target.hpp"
 
 struct ValidationResult
 {
@@ -14,3 +15,4 @@ struct ValidationResult
 
 ValidationResult Validation_Config(SimulationConfig& config);
 ValidationResult Validation_NextStep(ProjectileState& state, SimulationConfig& config);
+ValidationResult Validation_Target(Target& target);
