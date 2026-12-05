@@ -13,4 +13,5 @@ Vec2 acceleration(const SimulationConfig& config, const ProjectileState& state);
 ProjectileState initialState(const SimulationConfig& config);
 ProjectileState eulerStep(const SimulationConfig& config, const ProjectileState& state);
 
+ProjectileState interpolateState(const ProjectileState& stateA, const ProjectileState& stateB, const double& f);
 ProjectileState lastStepCorrection(const ProjectileState& stateA, const ProjectileState& stateB);

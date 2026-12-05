@@ -47,15 +47,23 @@ ProjectileState eulerStep(const SimulationConfig& config, const ProjectileState&
     return result;
 }
 
+ProjectileState interpolateState(const ProjectileState& stateA, const ProjectileState& stateB, const double& f)
+{
+    ProjectileState result;
+    result.time = stateA.time + f * (stateB.time - stateA.time);
+    result.position = { stateA.position.x + f * (stateB.position.x - stateA.position.x), stateA.position.y + f * (stateB.position.y - stateA.position.y) };
+    result.velocity = stateA.velocity + (stateB.velocity - stateA.velocity) * f;
+    result.acceleration = stateB.acceleration;
+
+    return result;
+}
+
 ProjectileState lastStepCorrection(const ProjectileState& stateA, const ProjectileState& stateB)
 {
     const double f = stateA.position.y / (stateA.position.y - stateB.position.y);
 
-    ProjectileState result;
-    result.time = stateA.time + f * (stateB.time - stateA.time);
-    result.position = { stateA.position.x + f * (stateB.position.x - stateA.position.x), 0.0 };
-    result.velocity = stateA.velocity + (stateB.velocity - stateA.velocity) * f;
-    result.acceleration = stateB.acceleration;
+    auto result = interpolateState(stateA, stateB, f);
+    result.position.y = 0.0;
 
     return result;
 }
