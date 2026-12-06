@@ -17,15 +17,14 @@ ValidationResult Validation_Config(SimulationConfig& c)
 
 ValidationResult Validation_NextStep(ProjectileState& state, SimulationConfig& config)
 {
-    if (state.position.y <= 0) { return {false, "Ball hit the ground"}; }
+    if (state.position.y <= 0) { return {false, "Projectile hit the ground"}; }
     return {};
 }
 
 ValidationResult Validation_Target(Target& target)
 {
-    auto dimensions = target.dimensions();
-    if (dimensions.start.x < 0 || dimensions.end.x < 0) return {false, "Target must be on the graph"};
-    if (dimensions.start.y < 0 || dimensions.end.y < 0) return {false, "Target must be above the ground"};
-    if (dimensions.start.x == dimensions.end.x || dimensions.start.y == dimensions.end.y) return {false, "Target's start and end cannot be the same"};
+    if (target.getStartX() < 0) return {false, "Target must be on the graph"};
+    if (target.getStartY() < 0) return {false, "Target must be above the ground"};
+    if (target.getStartX() == target.getEndX() || target.getStartY() == target.getEndY()) return {false, "Target's start and end cannot be the same"};
     return {};
 }

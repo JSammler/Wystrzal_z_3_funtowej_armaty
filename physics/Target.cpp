@@ -2,14 +2,18 @@
 
 #include <stdexcept>
 
-Target::Target(Dimensions dimensions)
+Target::Target(const Dimensions& dimensions)
 {
-    if (_dimensions.start.x > _dimensions.end.x) { std::swap(_dimensions.end.x, _dimensions.end.x); }
-    if (_dimensions.start.y > _dimensions.end.y) { std::swap(_dimensions.end.y, _dimensions.end.y); }
+    _dimensions = dimensions;
+
+    if (_dimensions.start.x > _dimensions.end.x) { std::swap(_dimensions.end.x, _dimensions.start.x); }
+    if (_dimensions.start.y > _dimensions.end.y) { std::swap(_dimensions.end.y, _dimensions.start.y); }
 }
 
 CollisionResult Target::SphereCollision(const ProjectileState& currentState, const ProjectileState& nextState)
 {
+    if (!active) return {};
+
     const double minX = _dimensions.start.x;
     const double maxX = _dimensions.end.x;
     const double minY = _dimensions.start.y;

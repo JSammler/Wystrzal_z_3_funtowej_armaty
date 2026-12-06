@@ -80,7 +80,7 @@ void TrajectoryView::clear()
     playTime = 0.0;
 }
 
-void TrajectoryView::draw(float x, float y, float w, float h, bool animate, float playbackSpeed)
+void TrajectoryView::draw(float x, float y, float w, float h, bool animate, float playbackSpeed, const Target& target)
 {
     const ImGuiIO& io = ImGui::GetIO();
 
@@ -93,7 +93,10 @@ void TrajectoryView::draw(float x, float y, float w, float h, bool animate, floa
 
     // Zakres świata [m] z tą samą skalą na obu osiach, z małym zapasem
     const double x0 = minX, y0 = 0.0;
-    const double metersPerPixel = std::max((maxX - minX) * 1.05 / pw, maxY * 1.1 / ph);
+    // Widok rozszerzany tak, aby aktywny cel zawsze był widoczny
+    const double viewMaxX = target.active ? std::max(maxX, target.getEndX()) : maxX;
+    const double viewMaxY = target.active ? std::max(maxY, target.getEndY()) : maxY;
+    const double metersPerPixel = std::max((viewMaxX - minX) * 1.05 / pw, viewMaxY * 1.1 / ph);
     const double x1 = x0 + metersPerPixel * pw;
     const double y1 = y0 + metersPerPixel * ph;
     const double step = niceStep(metersPerPixel * GridSpacingPx);
@@ -127,6 +130,12 @@ void TrajectoryView::draw(float x, float y, float w, float h, bool animate, floa
         glVertex2d(x1, i * step);
     }
     glEnd();
+
+    if (target.active)
+    {
+        glColor3f(0.85f, 0.3f, 0.3f);
+        glRectd(target.getStartX(), target.getStartY(), target.getEndX(), target.getEndY());
+    }
 
     double currentTime = 0.0;
     if (hasTrajectory)

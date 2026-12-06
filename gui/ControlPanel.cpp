@@ -26,7 +26,7 @@ SimulationConfig ControlPanel::getConfig() const
     return result;
 }
 
-PanelAction ControlPanel::draw(const StatusMessage& status, const TrajectoryStats& stats)
+PanelAction ControlPanel::draw(const StatusMessage& status, const TrajectoryStats& stats, Target& target)
 {
     PanelAction action = PanelAction::None;
     const ImGuiIO& io = ImGui::GetIO();
@@ -54,6 +54,21 @@ PanelAction ControlPanel::draw(const StatusMessage& status, const TrajectoryStat
     ImGui::SeparatorText("Symulacja");
     inputDouble("Krok czasu [s]", &config.timeStep_s, 0.001, "%.4f");
     inputDouble("Maks. czas lotu [s]", &config.maxTime_s, 1.0, "%.1f");
+
+    ImGui::SeparatorText("Cel");
+    ImGui::Checkbox("Cel aktywny", &target.active);
+    ImGui::BeginDisabled(!target.active);
+    {
+        // Wartości czytane co klatkę z gettera; nieprawidłowe (<= 0) nie są zapisywane
+        const double width = target.getEndX() - target.getStartX();
+        const double height = target.getEndY() - target.getStartY();
+        double x = target.getStartX(), y = target.getStartY(), w = width, h = height;
+        if (ImGui::InputDouble("Cel x [m]", &x, 0.2, 10.0, "%.2f") && x >= 0) { target.setStartX(x); target.setEndX(x + width); }
+        if (ImGui::InputDouble("Cel y [m]", &y, 0.2, 10.0, "%.2f") && y >= 0) { target.setStartY(y); target.setEndY(y + height); }
+        if (ImGui::InputDouble("Szerokość [m]", &w, 0.2, 10.0, "%.2f") && w > 0) target.setEndX(target.getStartX() + w);
+        if (ImGui::InputDouble("Wysokość [m]", &h, 0.2, 10.0, "%.2f") && h > 0) target.setEndY(target.getStartY() + h);
+    }
+    ImGui::EndDisabled();
 
     ImGui::SeparatorText("Animacja");
     ImGui::Checkbox("Animuj lot", &animate);

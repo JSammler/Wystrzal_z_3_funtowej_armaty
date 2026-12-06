@@ -15,6 +15,7 @@ class Simulation
     StepsStack stack{};
     int count{1};
     SimulationConfig config;
+    Target target;
     StepsStack* tail = &stack;
 
     bool SimulationFinished{false};
@@ -22,8 +23,8 @@ class Simulation
     void AddStep(const ProjectileState& state_);
 
 public:
-    Simulation();
-    Simulation(SimulationConfig config_);
+    Simulation(Target target);
+    Simulation(Target target, SimulationConfig config_);
     ~Simulation();
 
     Simulation(const Simulation&) = delete;

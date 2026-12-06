@@ -33,5 +33,5 @@ public:
     const TrajectoryStats& getStats() const { return stats; }
 
     // Rysuje widok w prostokącie (x, y, w, h) w pikselach okna
-    void draw(float x, float y, float w, float h, bool animate, float playbackSpeed);
+    void draw(float x, float y, float w, float h, bool animate, float playbackSpeed, const Target& target);
 };

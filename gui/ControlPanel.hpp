@@ -3,6 +3,7 @@
 #include <string>
 
 #include "../physics/SimulationConfig.hpp"
+#include "../physics/Target.hpp"
 #include "TrajectoryView.hpp"
 
 enum class PanelAction
@@ -32,7 +33,8 @@ public:
     ControlPanel();
 
     // Rysuje panel i zwraca akcję wybraną przez użytkownika w tej klatce
-    PanelAction draw(const StatusMessage& status, const TrajectoryStats& stats);
+    // Zmiany celu są stosowane od razu przez jego settery
+    PanelAction draw(const StatusMessage& status, const TrajectoryStats& stats, Target& target);
 
     // Config z kątem przeliczonym ze stopni na radiany
     SimulationConfig getConfig() const;

@@ -17,6 +17,7 @@ int main()
     Window window(1280, 720, "Wystrzal_z_3_funtowej_armaty");
     ControlPanel panel;
     TrajectoryView view;
+    Target target;
 
     // Simulation jest właścicielem węzłów listy rysowanej przez TrajectoryView
     std::unique_ptr<Simulation> simulation;
@@ -26,7 +27,7 @@ int main()
     {
         window.beginFrame();
 
-        switch (panel.draw(status, view.getStats()))
+        switch (panel.draw(status, view.getStats(), target))
         {
         case PanelAction::Fire:
         {
@@ -40,7 +41,7 @@ int main()
 
             try
             {
-                auto newSimulation = std::make_unique<Simulation>(config);
+                auto newSimulation = std::make_unique<Simulation>(target, config);
                 ValidationResult result = newSimulation->Run();
                 view.setTrajectory(newSimulation->getResult());
                 simulation = std::move(newSimulation);
@@ -63,7 +64,7 @@ int main()
 
         const ImVec2 size = ImGui::GetIO().DisplaySize;
         view.draw(ControlPanel::Width, 0.0f, size.x - ControlPanel::Width, size.y,
-                  panel.isAnimated(), panel.getPlaybackSpeed());
+                  panel.isAnimated(), panel.getPlaybackSpeed(), target);
 
         window.endFrame();
     }
