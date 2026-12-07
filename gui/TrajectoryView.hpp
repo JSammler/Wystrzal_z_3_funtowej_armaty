@@ -22,7 +22,7 @@ class TrajectoryView
     TrajectoryStats stats;
 
     // Granice świata [m] obejmujące całą trajektorię
-    double minX = 0.0, maxX = 100.0, maxY = 50.0;
+    double minX = 0.0, maxX = 12.0, maxY = 6.0;
 
     double playTime = 0.0; // aktualny czas animacji [s]
 

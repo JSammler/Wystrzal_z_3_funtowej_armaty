@@ -1,5 +1,5 @@
 #include "Target.hpp"
-
+#include <algorithm>
 #include <stdexcept>
 
 Target::Target(const Dimensions& dimensions)
